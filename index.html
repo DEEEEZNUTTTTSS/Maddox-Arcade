@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Maddox Arcade</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    color:white;
+    text-align:center;
+}
+header{
+    padding:20px;
+    font-size:32px;
+    font-weight:bold;
+}
+button{
+    padding:15px 25px;
+    margin:10px;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+    cursor:pointer;
+    background:#00ffcc;
+}
+.section{
+    display:none;
+    padding:20px;
+}
+.game-box{
+    background:#111;
+    padding:20px;
+    margin:20px auto;
+    width:90%;
+    max-width:500px;
+    border-radius:15px;
+}
+</style>
+</head>
+<body>
+
+<header>🎮 Maddox Arcade</header>
+
+<div id="home">
+    <button onclick="showSection('original')">Original Games</button>
+    <button onclick="showSection('web')">Web Games</button>
+</div>
+
+<div id="original" class="section">
+
+    <h2>Clicker Game</h2>
+    <div class="game-box">
+        <h3 id="score">Score: 0</h3>
+        <button onclick="clickGame()">Click Me</button>
+    </div>
+
+    <h2>Reaction Game</h2>
+    <div class="game-box">
+        <button onclick="startReaction()">Start</button>
+        <p id="reactionText"></p>
+    </div>
+
+    <button onclick="goHome()">Back</button>
+</div>
+
+<div id="web" class="section">
+    <h2>Web Games</h2>
+
+    <div class="game-box">
+        <button onclick="openGame('https://www.coolmathgames.com')">
+        Cool Math Games
+        </button>
+    </div>
+
+    <div class="game-box">
+        <button onclick="openGame('https://slither.io')">
+        Slither.io
+        </button>
+    </div>
+
+    <div class="game-box">
+        <button onclick="openGame('https://krunker.io')">
+        Krunker.io
+        </button>
+    </div>
+
+    <button onclick="goHome()">Back</button>
+</div>
+
+<script>
+let score = 0;
+let reactionStart;
+
+function showSection(id){
+    document.getElementById("home").style.display="none";
+    document.getElementById("original").style.display="none";
+    document.getElementById("web").style.display="none";
+    document.getElementById(id).style.display="block";
+}
+
+function goHome(){
+    document.getElementById("home").style.display="block";
+    document.getElementById("original").style.display="none";
+    document.getElementById("web").style.display="none";
+}
+
+function clickGame(){
+    score++;
+    document.getElementById("score").innerText="Score: "+score;
+}
+
+function startReaction(){
+    document.getElementById("reactionText").innerText="Wait for green...";
+    setTimeout(()=>{
+        document.body.style.background="green";
+        reactionStart=Date.now();
+        document.body.onclick=stopReaction;
+    },Math.random()*3000+1000);
+}
+
+function stopReaction(){
+    let time=Date.now()-reactionStart;
+    document.getElementById("reactionText").innerText="Reaction Time: "+time+" ms";
+    document.body.style.background="";
+    document.body.onclick=null;
+}
+
+function openGame(url){
+    window.open(url,'_blank');
+}
+</script>
+
+</body>
+</html>
